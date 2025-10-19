@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I love you so much ♡</title>
+  <link rel="preload" href="assets/music.mp3" as="audio">
+  <style>
+    /* ---- Base ---- */
+    :root{
+      --bg1:#08030f;
+      --bg2:#1a0730;
+      --accent:#ff7bff;
+      --soft:#ffb3ff;
+      --text:#f7eaff;
+      --glow: 0 0 12px rgba(255, 123, 255, .6), 0 0 28px rgba(203, 108, 230, .4);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial}
+    body{
+      color:var(--text);
+      background: radial-gradient(1200px 700px at 20% 10%, #2b0a59 0%, #120221 55%, #06010f 100%),
+                  radial-gradient(1000px 600px at 80% 90%, #3c0d73 0%, #120221 60%, #06010f 100%);
+      overflow-x:hidden;
+    }
+    a{color:var(--soft)}
+
+    /* ---- Floating Hearts / Particles ---- */
+    .heart{position:fixed; top:110%; left:var(--x); width:var(--s); height:var(--s);
+           transform:translate(-50%,-50%) rotate(45deg); background:radial-gradient(circle at 30% 30%, #ff7bff, #d448ff);
+           box-shadow:var(--glow); filter:blur(0.2px); opacity:.7; pointer-events:none;
+           animation: floatUp var(--dur) linear var(--delay) infinite;}
+    .heart::before,.heart::after{
+      content:""; position:absolute; width:100%; height:100%; background:inherit; border-radius:50%;
+    }
+    .heart::before{ top:-50%; left:0; }
+    .heart::after{ left:-50%; top:0; }
+
+    @keyframes floatUp{
+      to{ transform:translate(-50%,-120vh) rotate(45deg); opacity:0; }
+    }
+
+    /* ---- Scrolling Love Text ---- */
+    .ticker{
+      position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.35;
+      mix-blend-mode:screen;
+      background:
+        repeating-linear-gradient( to bottom, transparent 0 120px, rgba(255,255,255,.02) 120px 121px);
+    }
+    .line{
+      position:absolute; left:-100vw; right:-100vw; white-space:nowrap; font-weight:700; letter-spacing:.5px;
+      text-shadow: var(--glow);
+      animation: scrollX var(--speed) linear infinite;
+      font-size: clamp(18px, 2.2vw, 28px);
+      opacity:.9;
+    }
+    .line:nth-child(odd){ color:#ffc6ff; }
+    .line:nth-child(even){ color:#eab5ff; }
+    @keyframes scrollX{
+      to{ transform: translateX(100vw); }
+    }
+    .line:nth-child(1){ top:8%;  --speed: 40s;}
+    .line:nth-child(2){ top:20%; --speed: 48s;}
+    .line:nth-child(3){ top:32%; --speed: 44s;}
+    .line:nth-child(4){ top:44%; --speed: 52s;}
+    .line:nth-child(5){ top:56%; --speed: 46s;}
+    .line:nth-child(6){ top:68%; --speed: 50s;}
+    .line:nth-child(7){ top:80%; --speed: 42s;}
+
+    /* ---- Content Card ---- */
+    .wrap{ position:relative; z-index:2; min-height:100dvh; display:grid; place-items:center; padding:8vh 20px;}
+    .card{
+      width:min(100%,1100px); background:rgba(12, 2, 22, .55); border:1px solid rgba(255,255,255,.08);
+      border-radius:20px; backdrop-filter: blur(12px); box-shadow: var(--glow);
+      padding: clamp(16px, 4vw, 28px);
+      animation: fadeIn 1s ease both;
+    }
+    @keyframes fadeIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+    h1{
+      margin:4px 0 16px; font-size:clamp(28px, 5.2vw, 56px); line-height:1.05; text-align:center;
+      text-shadow: var(--glow);
+    }
+    p.lead{
+      text-align:center; margin:0 0 22px; font-size:clamp(16px, 2.5vw, 20px); opacity:.9;
+    }
+
+    /* ---- Gallery ---- */
+    .gallery{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 48%), 1fr));
+      margin-top:16px;
+    }
+    .tile{position:relative; overflow:hidden; border-radius:14px; aspect-ratio:4/3; background:#160428; border:1px solid rgba(255,255,255,.08)}
+    .tile img{ width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.04); filter:contrast(1.06) saturate(1.06); transition:transform .6s ease; }
+    .tile:hover img{ transform:scale(1.12) rotate(.5deg); }
+    .tile::after{
+      content:"♡"; position:absolute; right:10px; bottom:6px; font-size:22px; opacity:.8; text-shadow: var(--glow);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.2);} }
+
+    /* ---- Controls ---- */
+    .controls{display:flex; gap:10px; justify-content:center; align-items:center; margin:18px 0 6px; flex-wrap:wrap}
+    .btn{
+      appearance:none; border:none; padding:10px 14px; border-radius:12px; font-weight:700; cursor:pointer;
+      background:linear-gradient(135deg, #ff7bff, #b66bff); color:#130220; box-shadow: var(--glow);
+      transition: transform .15s ease, filter .2s ease; 
+    }
+    .btn:active{ transform:translateY(1px) scale(.98) }
+    .note{ font-size:12px; opacity:.75; text-align:center }
+
+    footer{ text-align:center; font-size:12px; opacity:.7; margin-top:14px}
+  </style>
+</head>
+<body>
+  <!-- Floating hearts generated in JS -->
+
+  <!-- Scrolling background text -->
+  <div class="ticker" aria-hidden="true">
+    <div class="line">I love you so much baby ♡ &nbsp; I love you so much baby ♡ &nbsp; I love you so much baby ♡</div>
+    <div class="line">I love you so much baby ♡ &nbsp; I love you so much baby ♡ &nbsp; I love you so much baby ♡</div>
+    <div class="line">I love you so much baby ♡ &nbsp; I love you so much baby ♡ &nbsp; I love you so much baby ♡</div>
+    <div class="line">I love you so much baby ♡ &nbsp; I love you so much baby ♡ &nbsp; I love you so much baby ♡</div>
+    <div class="line">I love you so much baby ♡ &nbsp; I love you so much baby ♡ &nbsp; I love you so much baby ♡</div>
+    <div class="line">I love you so much baby ♡ &nbsp; I love you so much baby ♡ &nbsp; I love you so much baby ♡</div>
+    <div class="line">I love you so much baby ♡ &nbsp; I love you so much baby ♡ &nbsp; I love you so much baby ♡</div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <h1>I love you so much baby ♡</h1>
+      <p class="lead">Happy Birthday, My love Vandana 💜
+You are the softest part of my heart and the happiest part of my life..</p>
+
+      <div class="controls">
+        <button class="btn" id="playBtn">▶ Play music</button>
+        <button class="btn" id="muteBtn">🔇 Mute</button>
+      </div>
+   
+      <!-- Gallery -->
+      <div class="gallery">
+        <figure class="tile"><img src="assets/V1.jpg" alt="V1"></figure>
+        <figure class="tile"><img src="assets/V2.JPG" alt="V2"></figure>
+        <figure class="tile"><img src="assets/V3.JPG" alt="V3"></figure>
+      </div>
+
+      <footer>Made with 💜</footer>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="assets/music.mp3" preload="auto" loop></audio>
+
+  <script>
+    // Create floating hearts
+    const NUM = 24;
+    for(let i=0;i<NUM;i++){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.style.setProperty('--x', Math.random()*100 + 'vw');
+      h.style.setProperty('--s', (10 + Math.random()*22) + 'px');
+      h.style.setProperty('--dur', (16 + Math.random()*18) + 's');
+      h.style.setProperty('--delay', (-Math.random()*20) + 's');
+      document.body.appendChild(h);
+    }
+
+    // Audio controls with autoplay fallback
+    const audio = document.getElementById('bgMusic');
+    const playBtn = document.getElementById('playBtn');
+    const muteBtn = document.getElementById('muteBtn');
+
+    async function tryAutoplay(){
+      try{
+        await audio.play();
+        playBtn.textContent = '⏸ Pause music';
+        muteBtn.textContent = audio.muted ? '🔇 Unmute' : '🔊 Mute';
+      }catch(e){
+        // Autoplay likely blocked
+      }
+    }
+    tryAutoplay();
+
+    let isPlaying = false;
+    playBtn.addEventListener('click', async () => {
+      if(audio.paused){
+        await audio.play();
+        playBtn.textContent = '⏸ Pause music';
+        isPlaying = true;
+      } else {
+        audio.pause();
+        playBtn.textContent = '▶ Play music';
+        isPlaying = false;
+      }
+    });
+
+    muteBtn.addEventListener('click', ()=>{
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? '🔇 Unmute' : '🔊 Mute';
+    });
+
+    // Smooth entrance on load
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.style.opacity = 1;
+    });
+  </script>
+</body>
+</html>
